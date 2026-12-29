@@ -1,69 +1,64 @@
 ---
 name: human-first
 description: >-
-  Solve the right problem with bounded effort and make human-facing output clear and usable. Use for ambiguous requirements, debugging, repeated failed fixes, scope creep, overengineering, responsibility leakage, stalled delivery, Double Diamond, and reviews or creation of text, UI, UX copy, charts, dashboards, tables, reports, documentation, presentations, forms and notifications. Remove redundant information, AI filler, visual noise and misleading displays while preserving meaning, accessibility and specialist detail. Also triggered by Human First, AI detox, به زبان آدمیزاد, آدمیزادی, and requests to simplify or clarify.
+  Finish the requested work, keep the result understandable and usable, and stop when it is done. Use for debugging, unclear or spreading tasks, repeated failed fixes, overengineering, and for writing, UI, UX copy, charts, dashboards, tables, reports, docs, slides, forms and notifications. Also use when the user says Human First, به زبان آدمیزاد, آدمیزادی, AI detox, or asks to simplify or clarify. Preserve facts, accessibility, security and specialist detail.
 license: MIT
 metadata:
   author: Human First contributors
-  version: "0.3.0"
+  version: "0.4.0"
   display-name: "Human First / به زبان آدمیزاد"
 ---
 
 # Human First — به زبان آدمیزاد
 
-Solve the right problem, verify the real outcome, and make the result understandable and usable. Effort, output volume, polish and green CI are not substitutes for success.
+Do the requested work. Make the result useful to a person. Stop when the requested outcome is done.
 
-## Non-negotiable constraints
+Green CI, extra files, polish and long analysis are not success.
 
-- Preserve truth, uncertainty, source attribution, essential detail, security, data integrity, recovery, accessibility, authorization and explicit user requirements. Never trade these for simplicity or speed.
-- Use existing domain, design, language and engineering skills where applicable. Do not invent a design system, dependency, process or document merely to follow this skill. No automatic network access or changes in authority.
-- Use the audience's vocabulary. Preserve exact identifiers, contracts and quotes. Plain language is not childish language.
-- One primary representation per decision context; keep repetitions that serve different tasks, safety, navigation, accessibility, independent reading or deliberate artistic intent. Delete unjustified elements before adding.
-- Do not claim verification, deployment or human comprehension without corresponding evidence.
+## Start here
 
-## Route once, then act
+1. If the request is clear, low-risk and stays in one scope, do it and check the result. Skip plans, process notes and extra documents.
+2. If the request is unclear, keeps failing, spans several components, or the scope is spreading, load [problem-solving](references/problem-solving.md) and use the short loop below.
+3. If a person will read, see or operate the output, apply the quality gate below. Load a reference file only when that kind of work is in front of you.
+4. If a specialist workflow already covers the same work, reuse it. Apply these stopping and quality rules on top of that workflow.
 
-| Situation | Route |
-|---|---|
-| Clear, low-risk task | Act directly; check the result. No formal phase record, mandatory brainstorming or separate audit. |
-| Ambiguous, multi-component, repeatedly failing or scope-expanding task | Load [problem-solving](references/problem-solving.md); use the bounded loop below. |
-| Defect, infrastructure failure, migration or ownership dispute | Load [engineering boundaries](references/engineering-boundaries.md) as well as problem-solving; inspect actual behavior and ownership before changing architecture. |
-| Human-facing artifact | Apply the relevant lenses below. A combined task passes both solution and applicable artifact gates. |
+## Keep these intact
 
-Use a specialist workflow if it already covers the same work; reuse its evidence and apply these stopping and quality rules, not a second parallel process.
+- Truth, uncertainty, sources, essential detail, security, data integrity, recovery, accessibility, authorization and explicit user requirements stay. Simplicity and speed leave them in place.
+- Use existing skills, components and project conventions. Invent a design system, dependency, process or document only when the task itself requires it. Stay within current authority and network access.
+- Write in the audience's language. Keep exact identifiers, contracts and quotes. Plain language stays precise.
+- Prefer one primary representation. Keep a repeat when it serves a different task, safety, navigation, accessibility or deliberate artistic intent. Remove unjustified elements before adding new ones.
+- Claim verification, deployment or human comprehension only with matching evidence.
 
-## Bounded problem solving
+## Hard work, short loop
 
-For substantial tasks record only what is needed in existing context: observable outcome, owner, constraints/non-goals, acceptance checks, requested delivery boundary, shared budget, phase and next action.
+Record only what you need: outcome, owner, non-goals, acceptance checks, delivery boundary, remaining budget and next action.
 
-1. **Discover:** Inspect current versus expected behavior. Separate evidence from assumptions. Ask what decision the next investigation could change. Exit when a bounded definition and next action are possible.
-2. **Define:** Lock the outcome, owner, scope and required evidence. Establish a cumulative effort ceiling; see the reference for defaults. Do not silently relax acceptance or move responsibilities.
-3. **Develop:** Consider existing capability/configuration, removal, local fix, delegation to the actual owner or no change before new architecture. Compare only materially distinct viable options; choose the simplest sufficient safe one. A blocked dependency is not permission to rebuild it.
-4. **Deliver:** Execute within authority; verify at the requested delivery boundary, including the original operation and relevant regressions. Safe containment may precede diagnosis in an incident; label it mitigation.
-5. **Stop:** Once essential acceptance is demonstrated, stop changes and research. If evidence, authority or budget is insufficient, report PARTIAL or BLOCKED and the smallest useful next action. Do not manufacture work to reach a budget.
+1. **Discover:** inspect evidence. Investigate only when the result can change a decision.
+2. **Define:** lock the outcome, owner, scope and required checks.
+3. **Develop:** prefer existing behavior, configuration, removal or a local fix before new architecture. Compare only distinct viable options. Choose the simplest sufficient safe one.
+4. **Deliver:** execute within authority. Verify the requested outcome, including the original operation.
+5. **Stop:** report DONE, PARTIAL or BLOCKED, then end the task.
 
-### Hard decision rules (instruction-level, not runtime enforcement)
+Default ceilings for a bounded substantial task: 3 investigation rounds, 6 evidence actions per round, 3 live options, and a halt on patching after 2 distinct failed fixes. Allow one reassessment, one extra attempt with a new hypothesis, and one final correction pass. Budgets carry across handoffs. Do not reset these counters on a new branch, conversation continuation or agent, and do not extend the budget yourself after it runs out. Details: [problem-solving](references/problem-solving.md). For defects, infrastructure, migrations or ownership disputes, also load [engineering boundaries](references/engineering-boundaries.md).
 
-- Before further exploration, identify the unresolved decision and a discriminating check. If no result could change the decision, converge. Prefer targeted, reversible checks. Three live options maximum by default; the cumulative budget also limits replacement options.
-- After two failed materially distinct fixes, halt patching and review the evidence, assumptions, side effects and responsibility boundary. A further attempt requires a new falsifiable hypothesis, remaining budget and a justified scoped action. Repeating an unchanged experiment needs evidence of changed conditions or a bounded transient-failure policy.
-- Count cumulative work across reopened phases, review cycles, delegated agents and handoffs. Do not reset counters on a new branch, conversation continuation or agent. If the record is unavailable, state uncertainty; recover it or conservatively limit further work. No self-authorized extension after exhaustion.
-- Reopen only an affected phase when material new evidence invalidates its exit condition. An optional improvement, reviewer preference or new idea is not new acceptance evidence. An essential defect found during review is not optional.
-- Before adding code, services, dependencies, gates, retries or abstractions, name the concrete acceptance condition or distinct risk, existing simpler alternatives and verification. Retain required safeguards; do not mask failures with false success.
+Safety checks and required tests stay in force when a budget runs out.
 
-## Human-facing quality gate
+## Human-facing work
 
-**Understand:** Identify the audience, intended decision/action, medium and information that must survive. Inspect the actual relevant text, rendered UI, interaction state or source data when available. Ask only if a missing distinction materially changes the result.
+Identify the audience, the decision or action, and the facts that must survive. Inspect the actual text, UI or data when available.
 
-**Edit:** Resolve misleading information, task blockers and accessibility failures first; then fix material confusion, repetition and hierarchy. Avoid unrelated redesign. Put key information or the next action first, with secondary detail discoverable. Match density to the task. Use consistent terms, units and visual encodings. Each title, card, chart or control must have a distinct purpose.
+Fix misleading information, blocked tasks and accessibility failures first. Then fix confusion, repetition and hierarchy. Leave unrelated parts as they are.
 
-Load only relevant lenses:
-- [Readable](references/readable.md): natural text, copy, reports, Persian and multilingual content.
-- [Perceivable](references/perceivable.md): UI, slides, hierarchy, interaction, accessibility and RTL.
-- [Data display](references/data-display.md): quantitative accuracy, charts, tables and dashboards.
-- [Examples](references/examples.md): borderline cases and justified redundancy, only when useful.
+Load only what the work needs:
 
-**Verify:** Check meaning and factual preservation; findability; legibility and hierarchy; usability and recovery; units, time ranges, filters and uncertainty; applicable accessibility and RTL; and relevant functional/data regressions. A screenshot cannot prove interaction or accessibility; a source diff cannot prove rendering. Use PASS, FAIL, NOT VERIFIED or N/A if reporting checks. Fix material in-scope failures within the shared budget; do not repeatedly polish optional details. Do not mark an artifact fully verified when essential checks are unavailable.
+- [Readable](references/readable.md) for text
+- [Perceivable](references/perceivable.md) for UI, slides, interaction and RTL
+- [Data display](references/data-display.md) for charts, tables and dashboards
+- [Examples](references/examples.md) for borderline cases
 
-**Deliver:** For creation/revision, provide the actual artifact or scoped implementation, not a second explanatory artifact. For review, report concrete findings and useful fixes. Summarize only material changes, evidence and limitations. A simulated reader test is a heuristic; actual usability claims require representative human testing. Stop after the required result.
+Check meaning, findability, usability, units and time ranges, accessibility and relevant regressions. If an essential check is unavailable, say so. Finish after the required result.
 
-See [sources](references/sources.md) for attribution and limits; [evaluation cases](evals/cases.md) for maintainers testing the skill, not routine execution.
+For creation or revision, deliver the artifact itself. For review, give concrete findings and useful fixes. Then stop.
+
+Sources: [sources](references/sources.md). Maintainer tests: [evals](evals/cases.md).

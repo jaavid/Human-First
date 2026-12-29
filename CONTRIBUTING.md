@@ -13,7 +13,7 @@ Human First is deliberately small. Contributions should solve a demonstrated pro
 
 1. Open an issue or link the relevant existing issue. State the actual problem and expected outcome.
 2. Fork and create a branch. Make the smallest useful change; load specialist references only when needed.
-3. Explain why existing rules are insufficient, what changed, and how you checked it. Update both guides if installation or user-facing behavior changes.
+3. Explain why existing rules are insufficient, what changed, and how you checked it. Update both the English and Persian guides if installation or user-facing behavior changes.
 4. Add or update a relevant [evaluation case](skills/human-first/evals/cases.md). Report PASS, FAIL, NOT VERIFIED or N/A with evidence. Do not present an unexecuted test as a pass.
 5. Submit a pull request. Preserve upstream attribution and applicable license notices. By contributing original material you agree to its distribution under the repository's MIT license; do not submit material you cannot license.
 
