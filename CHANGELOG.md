@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — simpler install and use
+- Put install and everyday use first in the English and Persian guides.
+- Recommend one non-interactive install command, plus update, remove and try-once commands.
+- Document current skill folders for common agents and the Node.js version required by the skills CLI.
+- Shorten SKILL.md so clear work is done directly, and harder work loads references only when needed.
+- Add an evaluation case for ordinary requests that never name the skill (29 total).
+- Keep the same safety rules, stopping conditions and on-demand references.
+
 ## 0.3.0 — first public edition
 - Published as Human First, with English and Persian documentation, MIT license, acknowledgments and contribution guidance.
 - Shortened the main instruction file and kept specialist references on demand.
