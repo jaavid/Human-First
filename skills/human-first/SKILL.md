@@ -17,8 +17,8 @@ Green CI, extra files, polish and long analysis are not success.
 
 ## Start here
 
-1. If the request is clear and low-risk, do it and check the result. Skip plans, process notes and extra documents.
-2. If the request is unclear, keeps failing, or the scope is spreading, load [problem-solving](references/problem-solving.md) and use the short loop below.
+1. If the request is clear, low-risk and stays in one scope, do it and check the result. Skip plans, process notes and extra documents.
+2. If the request is unclear, keeps failing, spans several components, or the scope is spreading, load [problem-solving](references/problem-solving.md) and use the short loop below.
 3. If a person will read, see or operate the output, apply the quality gate below. Load a reference file only when that kind of work is in front of you.
 4. If a specialist workflow already covers the same work, reuse it. Apply these stopping and quality rules on top of that workflow.
 
@@ -40,7 +40,7 @@ Record only what you need: outcome, owner, non-goals, acceptance checks, deliver
 4. **Deliver:** execute within authority. Verify the requested outcome, including the original operation.
 5. **Stop:** report DONE, PARTIAL or BLOCKED, then end the task.
 
-Default ceilings for a bounded substantial task: 3 investigation rounds, 6 evidence actions per round, 3 live options, and a halt on patching after 2 distinct failed fixes. Allow one reassessment, one extra attempt with a new hypothesis, and one final correction pass. Budgets carry across handoffs. Details: [problem-solving](references/problem-solving.md). For defects, infrastructure, migrations or ownership disputes, also load [engineering boundaries](references/engineering-boundaries.md).
+Default ceilings for a bounded substantial task: 3 investigation rounds, 6 evidence actions per round, 3 live options, and a halt on patching after 2 distinct failed fixes. Allow one reassessment, one extra attempt with a new hypothesis, and one final correction pass. Budgets carry across handoffs. Do not reset these counters on a new branch, conversation continuation or agent, and do not extend the budget yourself after it runs out. Details: [problem-solving](references/problem-solving.md). For defects, infrastructure, migrations or ownership disputes, also load [engineering boundaries](references/engineering-boundaries.md).
 
 Safety checks and required tests stay in force when a budget runs out.
 

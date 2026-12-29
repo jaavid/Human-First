@@ -19,16 +19,18 @@ npx skills add jaavid/Human-First -g -y
 For the current project only, from that project folder:
 
 ```bash
-npx skills add jaavid/Human-First -y
+npx skills add jaavid/Human-First -p -y
 ```
 
-The installer finds your agents and copies the whole skill. Restart the agent if the skill does not appear.
+The installer finds your agents and copies the whole skill. Restart the agent if the skill does not appear. `-p` keeps the install in the project even if your skills config defaults to a global scope.
 
 To try it once, with no install:
 
 ```bash
 npx skills use jaavid/Human-First@human-first
 ```
+
+That command prints a prompt. Paste it into your agent, or start a supported agent with `--agent`, for example `--agent cursor`.
 
 ## Use
 
@@ -54,7 +56,7 @@ npx skills update human-first -g -y
 npx skills remove human-first -g -y
 ```
 
-Drop `-g` for a project install. Check first with `npx skills check`.
+Use `-p` instead of `-g` for a project install. `npx skills check` looks for updates and local changes. To confirm version `0.4.0`, read `version` in the installed `SKILL.md`.
 
 ## Manual install
 
